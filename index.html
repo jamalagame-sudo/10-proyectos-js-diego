@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 10 Proyectos JS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>El Reto de los 10 Proyectos de JavaScript</h1>
+                <p>Por: Diego Hidalgo</p>
+            </div>
+        </div>
+
+        <nav id="main-nav" aria-label="Navegación de proyectos">
+            <button onclick="showProject('p1')">Contador Inteligente</button>
+            <button onclick="showProject('p2')">Lista de Tareas</button>
+            <button onclick="showProject('p3')">Adivina el Número</button>
+            <button onclick="showProject('p4')">Calculadora Básica</button>
+            <button onclick="showProject('p5')">Cambiador de Colores Aleatorios</button>
+            <button onclick="showProject('p6')">Temporizador</button>
+            <button onclick="showProject('p7')">Generador de Contraseñas</button>
+            <button onclick="showProject('p8')">Modo Oscuro / Claro</button>
+            <button onclick="showProject('p9')">Piedra, Papel o Tijera</button>
+            <button onclick="showProject('p10')">Galería de Imágenes con Filtros</button>
+        </nav>
+    </header>
+
+    <main id="content">
+        <!-- Proyecto 1 -->
+        <section id="p1" class="project-section active">
+            <h2>Contador Inteligente</h2>
+            <div class="card">
+                <div id="counter-value">0</div>
+                <div class="btn-group">
+                    <button id="decrement">-1</button>
+                    <button id="reset-counter">Reiniciar</button>
+                    <button id="increment">+1</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 2 -->
+        <section id="p2" class="project-section">
+            <h2>Lista de Tareas</h2>
+            <div class="card">
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="Nueva tarea...">
+                    <button id="add-todo">Agregar</button>
+                </div>
+                <ul id="todo-list"></ul>
+            </div>
+        </section>
+
+        <!-- Proyecto 3 -->
+        <section id="p3" class="project-section">
+            <h2>Adivina el Número</h2>
+            <div class="card">
+                <p>He pensado un número entre 1 y 100.</p>
+                <input type="number" id="guess-input" min="1" max="100" placeholder="Tu número">
+                <button id="guess-btn">Adivinar</button>
+                <p id="guess-message"></p>
+                <p>Intentos: <span id="attempts">0</span></p>
+                <button id="new-game">Nuevo Juego</button>
+            </div>
+        </section>
+
+        <!-- Proyecto 4 -->
+        <section id="p4" class="project-section">
+            <h2>Calculadora Básica</h2>
+            <div class="card calc-card">
+                <div class="calc-grid">
+                    <div id="calc-display">0</div>
+                    <button class="btn-gray" onclick="clearCalc()">C</button>
+                    <button class="btn-op" onclick="appendCalc('/')">÷</button>
+                    <button class="btn-op" onclick="appendCalc('*')">×</button>
+                    <button class="btn-op" onclick="appendCalc('-')">−</button>
+                    <button onclick="appendCalc('7')">7</button>
+                    <button onclick="appendCalc('8')">8</button>
+                    <button onclick="appendCalc('9')">9</button>
+                    <button class="btn-op" onclick="appendCalc('+')">+</button>
+                    <button onclick="appendCalc('4')">4</button>
+                    <button onclick="appendCalc('5')">5</button>
+                    <button onclick="appendCalc('6')">6</button>
+                    <button onclick="calculateResult()" class="span-two">=</button>
+                    <button onclick="appendCalc('1')">1</button>
+                    <button onclick="appendCalc('2')">2</button>
+                    <button onclick="appendCalc('3')">3</button>
+                    <button onclick="appendCalc('0')" class="span-two">0</button>
+                    <button onclick="appendCalc('.')">.</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 5 -->
+        <section id="p5" class="project-section">
+            <h2>Cambiador de Colores Aleatorios</h2>
+            <div class="card">
+                <button id="color-btn" class="big-btn">Cambiar Color</button>
+                <p>Color: <span id="color-hex">#ffffff</span></p>
+                <button id="copy-color">Copiar Código</button>
+            </div>
+        </section>
+
+        <!-- Proyecto 6 -->
+        <section id="p6" class="project-section">
+            <h2>Temporizador</h2>
+            <div class="card">
+                <div class="timer-inputs">
+                    <input type="number" id="t-min" placeholder="Min" min="0">
+                    <input type="number" id="t-sec" placeholder="Seg" min="0" max="59">
+                </div>
+                <div id="timer-display">00:00</div>
+                <div class="btn-group">
+                    <button id="t-start">Iniciar</button>
+                    <button id="t-pause">Pausar</button>
+                    <button id="t-reset">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 7 -->
+        <section id="p7" class="project-section">
+            <h2>Generador de Contraseñas</h2>
+            <div class="card">
+                <div id="pass-display">********</div>
+                <input type="range" id="pass-length" min="6" max="20" value="12">
+                <label>Longitud: <span id="length-val">12</span></label>
+                <div class="options">
+                    <label><input type="checkbox" id="c-upper" checked> Mayúsculas</label>
+                    <label><input type="checkbox" id="c-lower" checked> Minúsculas</label>
+                    <label><input type="checkbox" id="c-num" checked> Números</label>
+                    <label><input type="checkbox" id="c-sym"> Símbolos</label>
+                </div>
+                <button id="gen-pass">Generar</button>
+                <button id="copy-pass">Copiar</button>
+            </div>
+        </section>
+
+        <!-- Proyecto 8 -->
+        <section id="p8" class="project-section">
+            <h2>Modo Oscuro / Claro</h2>
+            <div class="card" id="theme-card">
+                <p>Haz clic en el interruptor para cambiar el ambiente.</p>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Proyecto 9 -->
+        <section id="p9" class="project-section">
+            <h2>Piedra, Papel o Tijera</h2>
+            <div class="card">
+                <div class="score">
+                    Usuario: <span id="u-score">0</span> | PC: <span id="pc-score">0</span>
+                </div>
+                <div class="btn-group">
+                    <button onclick="playPPT('Piedra')">🪨</button>
+                    <button onclick="playPPT('Papel')">📄</button>
+                    <button onclick="playPPT('Tijera')">✂️</button>
+                </div>
+                <p id="ppt-result">¡Elige tu arma!</p>
+                <button id="reset-ppt">Reiniciar Marcador</button>
+            </div>
+        </section>
+
+        <!-- Proyecto 10 -->
+        <section id="p10" class="project-section">
+            <h2>Galería de Imágenes con Filtros</h2>
+            <div class="card">
+                <input type="text" id="gallery-search" placeholder="Buscar imágenes...">
+                <div class="filters">
+                    <button onclick="filterImg('all')">Todas</button>
+                    <button onclick="filterImg('animal')">Animales</button>
+                    <button onclick="filterImg('tech')">Tecnología</button>
+                    <button onclick="filterImg('nature')">Naturaleza</button>
+                </div>
+                <div class="grid" id="gallery-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para Galería -->
+    <div id="modal" class="modal">
+        <img id="modal-img" alt="Imagen ampliada">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Diego Hidalgo | <a href="https://github.com/jamalagame-sudo" target="_blank" rel="noopener">https://github.com/jamalagame-sudo</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
